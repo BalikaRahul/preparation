@@ -1,0 +1,94 @@
+# def twoSum(arr,target):
+#     l=0
+#     r=len(arr)-1
+#     while l<r:
+#         total =arr[l]+arr[r]
+#         if total==target:
+#             return l+1,r+1
+#         elif total<target:
+#             l+=1
+#         else:
+#             r-=1
+#     return -1
+# arr=[2,7,11,15] 
+# target = 9
+# print(twoSum(arr,target))
+
+# def threesum(arr):
+#     nums=[]
+#     for i in range(len(arr)-2):
+#         if arr[i]==arr[i-1]:
+#             continue
+#         l=0
+#         r=len(arr)-1
+
+#         while l<r:
+#             total = arr[i]+arr[l]+arr[r]
+#             if total == 0:
+#                 nums.append([arr[i],arr[l],arr[r]])
+#                 l+=1
+#                 r-=1
+#             elif total > 0:
+#                 r-=1
+#             else:
+#                 l+=1
+#     return nums
+# arr=[-1,0,1,2,-1,-4]
+# print(threesum(arr))
+
+
+# def mergeSort(arr):
+#     if len(arr)<=1:
+#         return arr
+#     else:
+#         mid = len(arr)//2
+#         left=arr[:mid]
+#         right=arr[mid:]
+#         i=j=k=0
+#         while i<len(left) and j<len(right):
+#             if left[i] <right[j]:
+#                 arr[k]=left[i]
+#                 i+=1
+#             else:
+#                 arr[k]=right[j]
+#                 j+=1
+#             k+=1
+#         while i<len(left):
+#             arr[k]=left[i]
+#             i+=1
+#             k+=1
+#         while j<len(right):
+#             arr[k]=right[j]
+#             j+=1
+#             k+=1
+#     return arr
+# arr=[2,2,1,2,3]
+# print(mergeSort(arr))
+
+
+# def moveallzeros(nums):
+#     l=0
+#     r=1
+#     while r<len(nums):
+#         if nums[r]!=0:
+#             nums[l],nums[r]=nums[r],nums[l]
+#             l+=1
+#         r+=1
+#     return nums
+# nums=[0,1,0,3,12]
+# print(moveallzeros(nums))
+
+def contianerWithMostWater(nums):
+    l=0
+    r=len(nums)-1
+    maxwater=float('-inf')
+    while l<r:
+        current =min(nums[l],nums[r])*(r-l)
+        maxwater=max(maxwater,current)
+        if  nums[l]<nums[r]:
+            l+=1
+        else:
+            r-=1
+    return maxwater
+nums=[1,8,6,2,5,4,8,3,7]
+print(contianerWithMostWater(nums))
