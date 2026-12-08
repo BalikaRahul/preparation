@@ -21,7 +21,8 @@
 #             continue
 #         l=0
 #         r=len(arr)-1
-
+#         if arr[i]==arr[i-1]:
+#             continue
 #         while l<r:
 #             total = arr[i]+arr[l]+arr[r]
 #             if total == 0:
@@ -78,17 +79,38 @@
 # nums=[0,1,0,3,12]
 # print(moveallzeros(nums))
 
-def contianerWithMostWater(nums):
+# def contianerWithMostWater(nums):
+#     l=0
+#     r=len(nums)-1
+#     maxwater=float('-inf')
+#     while l<r:
+#         current =min(nums[l],nums[r])*(r-l)
+#         maxwater=max(maxwater,current)
+#         if  nums[l]<nums[r]:
+#             l+=1
+#         else:
+#             r-=1
+#     return maxwater
+# nums=[1,8,6,2,5,4,8,3,7]
+# print(contianerWithMostWater(nums))
+
+
+
+def trap(height) :
+    total =0
     l=0
-    r=len(nums)-1
-    maxwater=float('-inf')
+    lmax=float('-inf')
+    r=len(height)-1
+    rmax =float('-inf')
     while l<r:
-        current =min(nums[l],nums[r])*(r-l)
-        maxwater=max(maxwater,current)
-        if  nums[l]<nums[r]:
+        if height[l]<height[r]:
+            lmax = max(height[l],lmax)
+            total+=lmax-height[l]
             l+=1
         else:
+            rmax=max(height[r],rmax)
+            total+=rmax-height[r]
             r-=1
-    return maxwater
-nums=[1,8,6,2,5,4,8,3,7]
-print(contianerWithMostWater(nums))
+    return total
+height=[0,1,0,2,1,0,1,3,2,1,2,1]
+print(trap(height))
