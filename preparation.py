@@ -96,21 +96,78 @@
 
 
 
-def trap(height) :
+# def trap(height) :
+#     total =0
+#     l=0
+#     lmax=float('-inf')
+#     r=len(height)-1
+#     rmax =float('-inf')
+#     while l<r:
+#         if height[l]<height[r]:
+#             lmax = max(height[l],lmax)
+#             total+=lmax-height[l]
+#             l+=1
+#         else:
+#             rmax=max(height[r],rmax)
+#             total+=rmax-height[r]
+#             r-=1
+#     return total
+# height=[0,1,0,2,1,0,1,3,2,1,2,1]
+# print(trap(height))
+
+
+
+# def maximum_sum(k,nums):
+#     freq={}
+#     l=0
+#     total=0
+#     current =0
+#     for r in range(len(nums)):
+#         current+=nums[r]
+#         if nums[r] not in freq:
+#             freq[nums[r]]=1
+#         else:
+#             freq[nums[r]]+=1
+#         while r-l+1>k:
+#             freq[nums[l]]-=1
+#             if freq[nums[l]]==0:
+#                 del freq[nums[l]]
+#             current-=nums[l]
+#             l+=1
+#         if len(freq)==k and r-l+1 == k:
+#             total = max(current,total)
+#     return total
+# k=3
+# nums=[1,5,4,2,9,9,9]
+# print(maximum_sum(k,nums))
+
+
+# def max_ones(nums):
+#     total=0
+#     current=0
+#     for i in range(len(nums)):
+#         if nums[i]==1:
+#             current+=1
+#         else:
+#             current =0
+#         total =max(current,total)
+#     return total
+# nums=[1,1,0,1,1,1]
+# print(max_ones(nums))
+
+def max_ones3(k,nums):
     total =0
-    l=0
-    lmax=float('-inf')
-    r=len(height)-1
-    rmax =float('-inf')
-    while l<r:
-        if height[l]<height[r]:
-            lmax = max(height[l],lmax)
-            total+=lmax-height[l]
+    current =0
+    l =0
+    for i in range(len(nums)):
+        if nums[i]==0:
+            current+=1
+        while current>k:
+            if nums[l]==0:
+                current-=1
             l+=1
-        else:
-            rmax=max(height[r],rmax)
-            total+=rmax-height[r]
-            r-=1
+        total=max(total,i-l+1)
     return total
-height=[0,1,0,2,1,0,1,3,2,1,2,1]
-print(trap(height))
+nums = [1,1,1,0,0,0,1,1,1,1,0]
+k = 2
+print(max_ones3(k,nums))
