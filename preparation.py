@@ -155,19 +155,59 @@
 # nums=[1,1,0,1,1,1]
 # print(max_ones(nums))
 
-def max_ones3(k,nums):
-    total =0
-    current =0
-    l =0
-    for i in range(len(nums)):
-        if nums[i]==0:
-            current+=1
-        while current>k:
-            if nums[l]==0:
-                current-=1
-            l+=1
-        total=max(total,i-l+1)
-    return total
-nums = [1,1,1,0,0,0,1,1,1,1,0]
-k = 2
-print(max_ones3(k,nums))
+# def max_ones3(k,nums):
+#     total =0
+#     current =0
+#     l =0
+#     for i in range(len(nums)):
+#         if nums[i]==0:
+#             current+=1
+#         while current>k:
+#             if nums[l]==0:
+#                 current-=1
+#             l+=1
+#         total=max(total,i-l+1)
+#     return total
+# nums = [1,1,1,0,0,0,1,1,1,1,0]
+# k = 2
+# print(max_ones3(k,nums))
+
+
+# def productlessthank(nums,k):
+#     if k<=1:
+#         return 0
+#     l=0
+#     count=0
+#     prod=1
+#     for i in range(len(nums)):
+#         prod*=nums[i]
+#         while prod>=k:
+#             prod//=nums[l]
+#             l+=1
+#         count+=(i-l+1)
+#     return count
+# nums = [10,5,2,6]
+# k = 100
+# print(productlessthank(nums,k))
+
+# def subarrayswithk(nums,k):
+#     def atmost(k):
+#         freq={}
+#         l=0
+#         total=0
+#         for r in range(len(nums)):
+#             if nums[r] not in freq:
+#                 freq[nums[r]]=1
+#             else:
+#                 freq[nums[r]]+=1
+#             while len(freq)>k:
+#                 freq[nums[l]]-=1
+#                 if freq[nums[l]]==0:
+#                     del freq[nums[l]]
+#                 l+=1
+#             total+=r-l+1
+#         return total
+#     return atmost(k)-atmost(k-1)
+# nums = [1,2,1,2,3]
+# k = 2
+# print(subarrayswithk(nums,k))
