@@ -211,3 +211,38 @@
 # nums = [1,2,1,2,3]
 # k = 2
 # print(subarrayswithk(nums,k))
+
+# def fruits(fruit):
+#     l=0
+#     freq={}
+#     total=0
+#     for r in range(len(fruit)):
+#         if fruit[r] not in freq:
+#             freq[fruit[r]]=1
+#         else:
+#             freq[fruit[r]]+=1
+#         while len(freq)>2:
+#             freq[fruit[l]]-=1
+#             if freq[fruit[l]]==0:
+#                 del freq[fruit[l]]
+#             l+=1
+#         total=max(total,r-l+1)
+#     return total
+# fruit = [1,2,1]
+# print(fruits(fruit))
+
+def minimumSize(nums,target):
+    l=0
+    total=0
+    mini_num=float('inf')
+    for i in range(len(nums)):
+        total+=nums[i]
+        while total>target:
+            total-=nums[l]
+            l+=1
+        if total==target:
+            mini_num=min(total,i-l+1)
+    return mini_num
+target = 7
+nums = [2,3,1,2,4,3]
+print(minimumSize(nums,target))
