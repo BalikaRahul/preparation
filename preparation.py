@@ -231,18 +231,62 @@
 # fruit = [1,2,1]
 # print(fruits(fruit))
 
-def minimumSize(nums,target):
+# def minimumSize(nums,target):
+#     l=0
+#     total=0
+#     mini_num=float('inf')
+#     for i in range(len(nums)):
+#         total+=nums[i]
+#         while total>target:
+#             total-=nums[l]
+#             l+=1
+#         if total==target:
+#             mini_num=min(total,i-l+1)
+#     return mini_num
+# target = 7
+# nums = [2,3,1,2,4,3]
+# print(minimumSize(nums,target))
+
+
+# def lengthOfLongestSubstring(s):
+#     l=0
+#     count=0
+#     empty=""
+#     d=set()
+#     for r in range(len(s)):
+#         while s[r] in d:
+#             d.remove(s[l])
+#             l+=1
+#         d.add(s[r])
+#         if count < r-l+1:
+#             count=r-l+1
+#             empty=s[l:r+1] 
+
+#     return count,empty
+# print(lengthOfLongestSubstring('banana'))
+
+
+def parlindrome(s):
     l=0
-    total=0
-    mini_num=float('inf')
-    for i in range(len(nums)):
-        total+=nums[i]
-        while total>target:
-            total-=nums[l]
-            l+=1
-        if total==target:
-            mini_num=min(total,i-l+1)
-    return mini_num
-target = 7
-nums = [2,3,1,2,4,3]
-print(minimumSize(nums,target))
+    r=len(s)-1
+    while l<r:
+        if s[l]!=s[r]:
+            return False
+        l+=1
+        r-=1
+    return True
+def substring(s):
+    i=0
+    n=len(s)
+    ans =''
+    while i<n:
+        j=i
+        ss=''
+        while j<n:
+            ss+=s[j]
+            if parlindrome(ss) and len(ss) >len(ans):
+                ans=ss
+            j+=1
+        i+=1
+    return ans
+print(substring("banana"))
