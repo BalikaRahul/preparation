@@ -266,27 +266,79 @@
 # print(lengthOfLongestSubstring('banana'))
 
 
-def parlindrome(s):
+# def parlindrome(s):
+#     l=0
+#     r=len(s)-1
+#     while l<r:
+#         if s[l]!=s[r]:
+#             return False
+#         l+=1
+#         r-=1
+#     return True
+# def substring(s):
+#     i=0
+#     n=len(s)
+#     ans =''
+#     while i<n:
+#         j=i
+#         ss=''
+#         while j<n:
+#             ss+=s[j]
+#             if parlindrome(ss) and len(ss) >len(ans):
+#                 ans=ss
+#             j+=1
+#         i+=1
+#     return ans
+# print(substring("banana"))
+
+
+# def total(s):
+#     Total=0
+#     for i in range(len(s)):
+#         Total+=s[i]
+#     return Total
+
+# def subbarray(a,target):
+#     ans=[]
+#     count=0
+#     for i in range(len(a)):
+#         s=[]
+#         for j in range(i,len(a)):
+#             s.append(a[j])
+#             if total(s) == target:
+#                 count+=1 
+#         ans.append(s)
+
+#     return count,ans
+
+# nums = [1,2,3]
+# target = 3
+# print(subbarray(nums,target))
+
+
+# def twoSum(target,arr):
+#     l=0
+#     r=len(arr)-1
+#     while l<r:
+#         total=arr[l]+arr[r]
+#         if total==target:
+#             return l,r
+#         elif total < target:
+#             l+=1
+#         else:
+#             r-=1
+#     return -1
+# print(twoSum(10,[1,2,3,4,5,6,7,8,9]))
+
+def moveZeroAll(nums):
     l=0
-    r=len(s)-1
-    while l<r:
-        if s[l]!=s[r]:
-            return False
-        l+=1
-        r-=1
-    return True
-def substring(s):
-    i=0
-    n=len(s)
-    ans =''
-    while i<n:
-        j=i
-        ss=''
-        while j<n:
-            ss+=s[j]
-            if parlindrome(ss) and len(ss) >len(ans):
-                ans=ss
-            j+=1
-        i+=1
-    return ans
-print(substring("banana"))
+    r=1
+    while r<len(nums):
+        if nums[r]!=0:
+            nums[l],nums[r]=nums[r],nums[l]
+            l+=1
+        r+=1
+    return nums
+
+print(moveZeroAll([0,1,2,4,0,5,0]))
+
