@@ -112,7 +112,7 @@
 #             total+=rmax-height[r]
 #             r-=1
 #     return total
-# height=[0,1,0,2,1,0,1,3,2,1,2,1]
+# height=[2,4,3,5,4,1,4,5,3]
 # print(trap(height))
 
 
@@ -330,15 +330,85 @@
 #     return -1
 # print(twoSum(10,[1,2,3,4,5,6,7,8,9]))
 
-def moveZeroAll(nums):
+# def moveZeroAll(nums):
+#     l=0
+#     r=1
+#     while r<len(nums):
+#         if nums[r]!=0:
+#             nums[l],nums[r]=nums[r],nums[l]
+#             l+=1
+#         r+=1
+#     return nums
+
+# print(moveZeroAll([0,1,2,4,0,5,0]))
+
+
+# def isSubsequence( s, t):
+#     l=0
+#     for r in range(len(t)):
+#         if l<len(s)and t[r] == s[l] :
+#             l+=1
+#     return len(s)==l
+# s = "abc"
+# t = "ahbgdc"
+# print(isSubsequence(s,t))
+
+
+# def fact(n):
+#     if n ==1:
+#         return 1
+#     return n*fact(n-1)
+# print(fact(5))
+
+
+# def total(n):
+#     if n==0:
+#         return 0
+#     return n+total(n-1)
+# print(total(5))
+
+
+# def lengthOfLastWord(s):
+#     r=len(s)-1
+#     count =0
+#     while r>=0:
+#         if s[r] == ' ' and count ==0:
+#             r-=1
+#         elif s[r]!= ' ':
+#             count+=1 
+#             r-=1
+#         else:
+#             break
+#     return count  
+# s='Rahul is a good boy' 
+# print(lengthOfLastWord(s))    
+
+
+# def sortArrayByParity(nums):
+#     l=0
+#     r=0
+#     while r<len(nums):
+#         if nums[r]%2==0:
+#             nums[l],nums[r]=nums[r],nums[l]
+#             l+=1
+#         r+=1
+#     return nums
+# nums=[2,3,4,1]
+# print(sortArrayByParity(nums))
+
+
+def sortedSquares(nums):
+    arr =[0]*len(nums)
     l=0
-    r=1
-    while r<len(nums):
-        if nums[r]!=0:
-            nums[l],nums[r]=nums[r],nums[l]
+    r=len(nums)-1
+    for i in range(len(nums)-1,-1,-1):
+        if abs(nums[l])>abs(nums[r]):
+            arr[i]=nums[l]**2
             l+=1
-        r+=1
-    return nums
+        else:
+            arr[i]=nums[r]**2
+            r-=1
+    return arr
 
-print(moveZeroAll([0,1,2,4,0,5,0]))
-
+nums=[-4,-1,0,2,3]
+print(sortedSquares(nums))
