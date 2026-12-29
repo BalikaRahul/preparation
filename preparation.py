@@ -397,18 +397,83 @@
 # print(sortArrayByParity(nums))
 
 
-def sortedSquares(nums):
-    arr =[0]*len(nums)
-    l=0
-    r=len(nums)-1
-    for i in range(len(nums)-1,-1,-1):
-        if abs(nums[l])>abs(nums[r]):
-            arr[i]=nums[l]**2
-            l+=1
-        else:
-            arr[i]=nums[r]**2
-            r-=1
-    return arr
+# def sortedSquares(nums):
+#     arr =[0]*len(nums)
+#     l=0
+#     r=len(nums)-1
+#     for i in range(len(nums)-1,-1,-1):
+#         if abs(nums[l])>abs(nums[r]):
+#             arr[i]=nums[l]**2
+#             l+=1
+#         else:
+#             arr[i]=nums[r]**2
+#             r-=1
+#     return arr
 
-nums=[-4,-1,0,2,3]
-print(sortedSquares(nums))
+# nums=[-4,-1,0,2,3]
+# print(sortedSquares(nums))
+
+
+# def threeSum( nums):
+#     nums.sort()
+#     # return nums
+#     arr=[]
+#     for i in range(len(nums)-2):
+#         if i>0 and nums[i]==nums[i-1]:
+#             continue
+#         l=i+1
+#         r=len(nums)-1
+#         while l<r:
+#             total=nums[i]+nums[l]+nums[r]
+#             if total==0:
+#                 arr.append([nums[i],nums[l],nums[r]])
+#                 l+=1
+#                 r-=1
+#                 while l<r and nums[l]==nums[l-1]:
+#                     l+=1
+#                 while l<r and nums[r]==nums[r+1]:
+#                     r-=1
+#             elif total<0:
+#                 l+=1
+#             else:
+#                 r-=1
+#     return arr
+
+# nums=[-1, 0, 1, 2, -1, -4]
+# print(threeSum(nums))
+        
+
+
+
+# def maxArea( height):
+#     l=0
+#     r=len(height)-1
+#     total=0
+#     while l<r:
+#         current = min(height[l],height[r])*(r-l)
+#         total=max(current,total)
+#         if height[l]<height[r]:
+#             l+=1
+#         else:
+#             r-=1
+#     return total 
+# height=[1, 8, 6, 2, 5, 4, 8, 3, 7]
+# print(maxArea(height))
+
+
+def reverseWords( s):
+    s=s.split()
+    l=0
+    r=len(s)-1
+    while l<r:
+        s[l],s[r]=s[r],s[l]
+        l+=1
+        r-=1
+    s=" ".join(s)
+    
+    return s
+
+s='I am a bad boy'
+print(reverseWords(s))
+        
+        
