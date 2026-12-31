@@ -461,19 +461,84 @@
 # print(maxArea(height))
 
 
-def reverseWords( s):
-    s=s.split()
-    l=0
-    r=len(s)-1
-    while l<r:
-        s[l],s[r]=s[r],s[l]
-        l+=1
-        r-=1
-    s=" ".join(s)
+# def reverseWords( s):
+#     s=s.split()
+#     l=0
+#     r=len(s)-1
+#     while l<r:
+#         s[l],s[r]=s[r],s[l]
+#         l+=1
+#         r-=1
+#     s=" ".join(s)
     
-    return s
+#     return s
 
-s='I am a bad boy'
-print(reverseWords(s))
+# s='I am a bad boy'
+# print(reverseWords(s))
+
+
+
+
+# def threeSumClosest(self, nums, target):
+#     nums.sort()
+#     closest=float('inf')
+#     for i in range(len(nums)-2):
+#         l=i+1
+#         r=len(nums)-1
+#         while l<r:
+#             total=nums[i]+nums[l]+nums[r]
+#             if abs(total-target)<abs(closest-target):
+#                 closest=total
+#             if total<target:
+#                 l+=1
+#             elif total>target:
+#                 r-=1
+#             else:
+#                 return total
+#     return closest
+class Solution:
+    def fourSum(self, nums, target):
+        arr = []
+        nums.sort()
+        n = len(nums)
+
+        for i in range(n - 3):
+            if i > 0 and nums[i] == nums[i-1]:
+                continue
+
+            l = i + 1
+
+            while l < n - 2:
+                if l > i + 1 and nums[l] == nums[l-1]:
+                    l += 1
+                    continue
+
+                add = l + 1
+                r = n - 1
+
+                while add < r:
+                    total = nums[i] + nums[l] + nums[add] + nums[r]
+
+                    if total == target:
+                        arr.append([nums[i], nums[l], nums[add], nums[r]])
+                        add += 1
+                        r -= 1
+
+                        while add < r and nums[add] == nums[add-1]:
+                            add += 1
+
+                        while add < r and nums[r] == nums[r+1]:
+                            r -= 1
+
+                    elif total < target:
+                        add += 1
+
+                    else:
+                        r -= 1
+
+                l += 1
+
+        return arr
+    
         
         
